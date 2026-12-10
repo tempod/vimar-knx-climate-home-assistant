@@ -95,7 +95,7 @@ class VimarKnxClimate(ClimateEntity):
     _attr_has_entity_name = True
     _attr_name = None
     _attr_should_poll = False
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = DEFAULT_TEMP_STEP
 
     def __init__(self, entry: ConfigEntry) -> None:
@@ -364,12 +364,12 @@ class VimarKnxClimate(ClimateEntity):
         return True
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Temperatura misurata dalla sonda."""
         return self._float_state(self._src_current_temp)
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Setpoint attualmente in uso."""
         return self._float_state(self._active_setpoint_entity)
 
